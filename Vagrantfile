@@ -1,10 +1,10 @@
-$bootstrap_ansible = <<-SHELL
+$install_ansible = <<-SHELL
 echo "Installing Ansible..."
 sudo apt-get update -y
-sudo apt-get install -y software-properties-common
+sudo apt-get install -y software-properties-common apt-transport-https
 sudo apt-add-repository ppa:ansible/ansible
 sudo apt-get update -y
-sudo apt-get install -y ansible apt-transport-https
+sudo apt-get install -y ansible
 SHELL
 
 $restart_kubelet = <<-SHELL
@@ -56,7 +56,7 @@ Vagrant.configure(2) do |config|
     s.vm.box = "ubuntu/focal64"
     s.vm.hostname = "k8s-master"
     s.vm.provision :shell,
-      inline: $bootstrap_ansible
+      inline: $install_ansible
     s.vm.provision :shell,
       inline: "PYTHONUNBUFFERED=1 ansible-playbook /vagrant/ansible/master.yml -c local --extra-vars 'nodes=#{$nodes} network=192.168.56 kubernetes_version=1.24.1'"
     s.vm.provision :shell,
@@ -71,7 +71,7 @@ Vagrant.configure(2) do |config|
     s.vm.provider "virtualbox" do |v|
       v.name = "k8s-master"
       v.cpus = 2
-      v.memory = 4096
+      v.memory = 2048
       v.gui = false
       v.customize ["modifyvm", :id, "--natdnshostresolver1", "on"]
       #v.customize ["modifyvm", :id, "--natdnsproxy1", "on"]
@@ -84,7 +84,7 @@ Vagrant.configure(2) do |config|
       s.vm.box = "ubuntu/focal64"
       s.vm.hostname = "k8s-worker-#{i}"
       s.vm.provision :shell,
-        inline: $bootstrap_ansible
+        inline: $install_ansible
       s.vm.provision :shell,
         inline: "PYTHONUNBUFFERED=1 ansible-playbook /vagrant/ansible/worker.yml -c local --extra-vars 'nodes=#{$nodes} network=192.168.56 kubernetes_version=1.24.1'"
       s.vm.provision :shell,

@@ -9,11 +9,9 @@ You will need a Linux or Mac machine with 8 cores and 16Gb RAM.
 
 Install the following tools (you will need admin privileges):
 
-- Docker version 20.10.14 or later
+- Vagrant version 2.3.4 or later
 
-- Vagrant version 2.2.19 or later
-
-- VirtualBox (with extension pack) version 6.1.34 or later
+- VirtualBox (with extension pack) version 7.0.6 or later
 
 Install the vagrant-disksize plugin:
 
@@ -30,7 +28,7 @@ Wait until the machine are provisioned. You can grab a coffee.
 
 Verify that the nodes are running:
 
-    vagrant status
+    vagrant --nodes=2 status
 
     Current machine states:
 
@@ -201,6 +199,8 @@ Install the Docker Registry with the command:
 
 ### Push images to the Docker Registry
 
+Install Docker version 20.10.14 or later on the host (you will need admin privileges).
+
 Add the self-signed certificate docker-registry.crt to your trusted CA list:
 
     // Linux
@@ -209,7 +209,7 @@ Add the self-signed certificate docker-registry.crt to your trusted CA list:
     // MacOS
     security add-trusted-cert -d -r trustRoot -k /Users/$USER/Library/Keychains/login.keychain docker-registry.crt
 
-* You will have to restart Docker for Mac to sync the certificates.
+* You will have to restart Docker for Mac to find the new certificate.
 
 Push a Docker image from the host to the registry:
 

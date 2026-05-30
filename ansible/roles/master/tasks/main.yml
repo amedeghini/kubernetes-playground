@@ -13,7 +13,7 @@
 - name: Initialise kubeadm
   when: kubernetes_config.stat.exists == false
   become: yes
-  command: "kubeadm init --pod-network-cidr=172.43.0.0/16 --apiserver-advertise-address={{ network }}.10 --kubernetes-version=1.24.1 --cri-socket unix:///var/run/crio/crio.sock"
+  command: "kubeadm init --pod-network-cidr=172.43.0.0/16 --apiserver-advertise-address={{ network }}.10 --kubernetes-version={{ kubernetes_version }} --cri-socket unix:///var/run/crio/crio.sock"
   tags:
     - k8s
 
